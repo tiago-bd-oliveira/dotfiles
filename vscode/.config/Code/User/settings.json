@@ -88,5 +88,10 @@
   "[html]": {
     "editor.defaultFormatter": "vscode.html-language-features"
   },
-  "redhat.telemetry.enabled": false
+  "redhat.telemetry.enabled": false,
+  "shellformat.useEditorConfig": true,
+  "shellformat.path": "",
+  "[shellscript]": {
+    "editor.defaultFormatter": "shakram02.bash-beautify"
+  }
 }

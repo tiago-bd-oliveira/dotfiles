@@ -23,8 +23,8 @@
     "localip",
     "battery",
     {
-  	"type": "media",
-  	"format": "{artist} - {title}"
+      "type": "media",
+      "format": "{artist} - {title}"
     }
   ],
   "logo": {
