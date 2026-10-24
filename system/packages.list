@@ -34,6 +34,8 @@ cmatrix
 cowsay
 cpupower
 ctop
+cups
+cups-pk-helper
 dialog
 discord
 dnsmasq
@@ -43,6 +45,7 @@ docker-compose
 dolphin
 dotnet-sdk
 duf
+dunst
 dust
 efibootmgr
 exfatprogs
@@ -74,6 +77,7 @@ gvfs
 gvfs-gphoto2
 gvfs-mtp
 hdparm
+htop
 hypridle
 hyprland
 hyprlauncher
@@ -85,6 +89,7 @@ hyprsunset
 imv
 intel-media-driver
 intel-ucode
+iwd
 jdk21-openjdk
 jdk25-openjdk
 jq
@@ -97,9 +102,9 @@ lazydocker
 lazygit
 lib32-libx11
 lib32-nss
+libpulse
 libva-intel-driver
 libvirt
-libvpl
 libwebp-utils
 linux
 linux-firmware
@@ -109,7 +114,6 @@ maven
 memtest86+
 mesa-utils
 mise
-mkinitcpio
 mpv
 mtr
 nano
@@ -129,12 +133,16 @@ otf-commit-mono-nerd
 pamixer
 pavucontrol
 pinta
+pipewire
 pipewire-alsa
+pipewire-jack
 pipewire-pulse
 playerctl
 plocate
+polkit-kde-agent
 ponysay
 postgis
+power-profiles-daemon
 powertop
 pre-commit
 prismlauncher
@@ -179,6 +187,7 @@ sudo
 supertux
 swappy
 swaync
+system-config-printer
 task
 tcpdump
 termdown
@@ -191,6 +200,7 @@ ttf-jetbrains-mono-nerd
 udiskie
 unzip
 uv
+uwsm
 valkey
 vim
 virt-manager
@@ -201,13 +211,18 @@ wdisplays
 wev
 wf-recorder
 wget
+wireless_tools
+wireplumber
 wl-clipboard
 wlr-randr
 woff2-font-awesome
+wofi
 wpa_supplicant
 xdg-desktop-portal-hyprland
 xdg-utils
+xorg-server
 xorg-xhost
+xorg-xinit
 yarn
 yazi
 zathura
