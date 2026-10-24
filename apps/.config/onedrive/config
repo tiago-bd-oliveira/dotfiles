@@ -1,1 +1,10 @@
-sync_dir = "~/tiago/drive-UA"
+sync_dir = "~/Documents/drive-UA"
+
+# One-way backup: only download from OneDrive, never upload or delete anything online
+download_only = "true"
+
+# Refuse to propagate deletions of more than 5 items without --force
+classify_as_big_delete = "5"
+
+# Files deleted online go to the local trash instead of being removed
+use_recycle_bin = "true"
