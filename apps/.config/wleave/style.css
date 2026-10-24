@@ -1,5 +1,7 @@
-/* Colors come from wal-engine.py (write_wleave) */
-@import url("file:///home/quexumo/.cache/wal/colors-wleave.css");
+/* Colors come from wal-engine.py (write_wleave): colors-wal.css is an
+   untracked symlink to ~/.cache/wal/colors-wleave.css, so no username is
+   hardcoded here (GTK doesn't expand ~). */
+@import "colors-wal.css";
 
 window {
     background-color: alpha(@main-bg, 0.8);

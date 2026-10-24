@@ -195,16 +195,17 @@ def write_waybar(p, out=CACHE / "colors-waybar.css"):
 """
     out.write_text(css)
     print(f"wrote {out}")
-    link_waybar_colors(out)
+    link_colors(out, HOME / ".config" / "waybar" / "colors-wal.css")
 
 
-def link_waybar_colors(target, link=HOME / ".config" / "waybar" / "colors-wal.css"):
+def link_colors(target, link):
     """
-    Points ~/.config/waybar/colors-wal.css (imported by style.css, gitignored)
-    at the generated colors with an ABSOLUTE target. A hardcoded /home/<user>
+    Points an app's colors-wal.css (imported by its style.css, gitignored) at
+    the generated colors with an ABSOLUTE target. A hardcoded /home/<user>
     import breaks on other machines, and a relative one (import or symlink
     target) is resolved against waybar's cwd by its reload_style_on_change
-    watcher, so the bar would never recolor live.
+    watcher, so the bar would never recolor live. swaync and wleave use the
+    same scheme so none of the stylesheets hardcode a username.
     """
     target = target.resolve()
     if link.is_symlink() and Path(link.readlink()) == target:
@@ -246,8 +247,8 @@ def write_rofi(p, out=CACHE / "colors-rofi.rasi"):
 
 def write_swaync(p, out=CACHE / "colors-swaync.css"):
     """
-    Import in ~/.config/swaync/style.css with:
-    @import url("file:///home/USER/.cache/wal/colors-swaync.css");
+    ~/.config/swaync/style.css imports this via its colors-wal.css symlink
+    (see link_colors).
     Variable names match this user's existing style.css comments exactly
     (main-bg/main-fg/main-br/active-bg/hover-bg/critical/workspaces/surface/module-fg),
     so the actual hardcoded hex values in that file can be swapped for these.
@@ -268,6 +269,7 @@ def write_swaync(p, out=CACHE / "colors-swaync.css"):
 """
     out.write_text(css)
     print(f"wrote {out}")
+    link_colors(out, HOME / ".config" / "swaync" / "colors-wal.css")
 
 
 
@@ -387,8 +389,8 @@ def write_wlogout(p, out=CACHE / "colors-wlogout.css"):
 
 def write_wleave(p, out=CACHE / "colors-wleave.css"):
     """
-    Import in ~/.config/wleave/style.css with:
-    @import url("file:///home/USER/.cache/wal/colors-wleave.css");
+    ~/.config/wleave/style.css imports this via its colors-wal.css symlink
+    (see link_colors).
     No reload needed — wleave reads its config fresh on every launch
     (unless run with --service, in which case restart the background instance).
     Unlike wlogout's raster PNG icons, wleave's icons are SVGs using currentColor,
@@ -406,6 +408,7 @@ def write_wleave(p, out=CACHE / "colors-wleave.css"):
 """
     out.write_text(css)
     print(f"wrote {out}")
+    link_colors(out, HOME / ".config" / "wleave" / "colors-wal.css")
 
 
 if __name__ == "__main__":

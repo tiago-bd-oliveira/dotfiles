@@ -3,7 +3,10 @@
   active-bg: @active-bg | hover-bg: @hover-bg | critical: @critical
 */
 
-@import url("file:///home/quexumo/.cache/wal/colors-swaync.css");
+/* colors-wal.css is an untracked symlink to ~/.cache/wal/colors-swaync.css
+   that wal-engine.py creates with an absolute target, so no username is
+   hardcoded here (GTK doesn't expand ~). */
+@import "colors-wal.css";
 
 * {
   all: unset;
