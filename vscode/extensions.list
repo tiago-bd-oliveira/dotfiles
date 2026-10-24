@@ -1,5 +1,6 @@
 aaron-bond.better-comments
 akamud.vscode-theme-onedark
+anthropic.claude-code
 batisteo.vscode-django
 bradlc.vscode-tailwindcss
 christian-kohler.npm-intellisense
@@ -16,9 +17,9 @@ eamodio.gitlens
 enkia.tokyo-night
 esbenp.prettier-vscode
 formulahendry.auto-rename-tag
-github.copilot
-github.copilot-chat
+foxundermoon.shell-format
 github.github-vscode-theme
+github.vscode-github-actions
 github.vscode-pull-request-github
 gruntfuggly.todo-tree
 kevinrose.vsc-python-indent
@@ -41,11 +42,16 @@ pranaygp.vscode-css-peek
 redhat.vscode-xml
 redhat.vscode-yaml
 ritwickdey.liveserver
+shakram02.bash-beautify
 streetsidesoftware.code-spell-checker
 tal7aouy.icons
+tamasfe.even-better-toml
 tomoki1207.pdf
 usernamehw.errorlens
+visualstudioexptteam.intellicode-api-usage-examples
+visualstudioexptteam.vscodeintellicode
 vscode-icons-team.vscode-icons
+waderyan.gitblame
 whizkydee.material-palenight-theme
 wholroyd.jinja
 yzhang.markdown-all-in-one

@@ -4,7 +4,9 @@ act
 alsa-utils
 android-udev
 asciiquarium
+atuin
 aws-cli
+azure-cli
 bandwhich
 base
 base-devel
@@ -92,6 +94,7 @@ kooha
 krita
 kvantum
 lazydocker
+lazygit
 lib32-libx11
 lib32-nss
 libva-intel-driver

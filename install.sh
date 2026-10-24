@@ -7,7 +7,7 @@ REPO_URL="https://github.com/tiago-bd-oliveira/dotfiles.git"
 DOTFILES="$HOME/.dotfiles"
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 STOW_PKGS=(x11 zsh git apps vscode)
-SERVICES=(NetworkManager bluetooth sddm docker tlp snx-rs)
+SERVICES=(NetworkManager bluetooth sddm docker tlp snx-rs libvirtd)
 USER_TIMERS=(rotate-wallpaper cleanup-downloads battery-notify)   # apps/.config/systemd/user
 
 DO_PACKAGES=1 DO_AUR=1 DO_VSCODE=1
@@ -117,8 +117,9 @@ clone https://github.com/zsh-users/zsh-syntax-highlighting.git  "$ZC/plugins/zsh
 log "Linking dotfiles with stow (existing files backed up to $BACKUP)"
 cd "$DOTFILES" || exit 1
 # Pre-create so stow links the files, not the whole dir (systemd enable and
-# onedrive write into these; onedrive keeps its login token there)
-mkdir -p "$HOME/.config/systemd/user" "$HOME/.config/onedrive"
+# onedrive write into these; onedrive keeps its login token there; wal-engine
+# writes btop/themes, zed writes its own state next to settings.json)
+mkdir -p "$HOME/.config/systemd/user" "$HOME/.config/onedrive" "$HOME/.config/btop" "$HOME/.config/zed" "$HOME/.config/autostart"
 for pkg in "${STOW_PKGS[@]}"; do
   [[ -d "$pkg" ]] || continue
   while IFS= read -r -d '' f; do

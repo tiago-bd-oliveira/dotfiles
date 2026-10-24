@@ -3,7 +3,6 @@ adwaita-qt5
 adwaita-qt6
 android-studio
 auto-cpufreq
-azsh-bin
 bastet
 bitwarden-bin
 bridge-utils
@@ -21,6 +20,7 @@ python-pywal16
 simplenote-electron-bin
 snx-rs-headless
 spotify
+tlrc
 ttf-ms-fonts
 visual-studio-code-bin
 wleave
