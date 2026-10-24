@@ -411,6 +411,31 @@ def write_wleave(p, out=CACHE / "colors-wleave.css"):
     link_colors(out, HOME / ".config" / "wleave" / "colors-wal.css")
 
 
+def write_quickshell(p, out=CACHE / "colors-quickshell.json"):
+    """
+    ~/.config/quickshell/Theme.qml reads this with a watched FileView, so the
+    bar recolors live — no reload needed. Keys match Theme.qml's JsonAdapter.
+    """
+    colors = {
+        "bg": p["bg"],
+        "fg": p["fg"],
+        "tier1": p["tier1"],
+        "tier2": p["tier2"],
+        "tier3": p["tier3"],
+        "hover": p["hover"],
+        "accent": p["accent"],
+        "fgOnAccent": p["fg_on_accent"],
+        "good": p["good"],
+        "warning": p["warning"],
+        "critical": p["critical"],
+    }
+    # Write-then-rename so the watcher never reads a half-written file
+    tmp = out.with_suffix(".tmp")
+    tmp.write_text(json.dumps(colors, indent=2) + "\n")
+    tmp.replace(out)
+    print(f"wrote {out}")
+
+
 if __name__ == "__main__":
     wallpaper = sys.argv[1] if len(sys.argv) > 1 else ""
     p = build_palette()
@@ -421,3 +446,4 @@ if __name__ == "__main__":
     write_hyprlock(p, wallpaper)
     write_btop(p)
     write_wleave(p)
+    write_quickshell(p)
