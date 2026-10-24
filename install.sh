@@ -103,9 +103,21 @@ fi
 
 # ---------------------------------------------------------------- zsh
 log "Setting up Oh My Zsh + plugins"
-if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
-  RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c \
-    "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+# Check for the framework itself, not the dir: a failed run can leave just
+# ~/.oh-my-zsh/custom behind. Clone directly — `sh -c "$(curl ...)"` silently
+# succeeds when curl fails (e.g. no network yet).
+OMZ="$HOME/.oh-my-zsh"
+if [[ ! -f "$OMZ/oh-my-zsh.sh" ]]; then
+  [[ -d "$OMZ" ]] && mv "$OMZ" "$OMZ.partial"
+  if git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$OMZ"; then
+    # Keep anything already in the leftover custom/ (themes/plugins cloned earlier)
+    [[ -d "$OMZ.partial/custom" ]] && cp -a "$OMZ.partial/custom/." "$OMZ/custom/"
+    rm -rf "$OMZ.partial"
+  else
+    rm -rf "$OMZ"
+    [[ -d "$OMZ.partial" ]] && mv "$OMZ.partial" "$OMZ"
+    FAILED+=("oh-my-zsh")
+  fi
 fi
 ZC="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
 clone() { [[ -d "$2" ]] || git clone --depth=1 "$1" "$2"; }

@@ -195,6 +195,23 @@ def write_waybar(p, out=CACHE / "colors-waybar.css"):
 """
     out.write_text(css)
     print(f"wrote {out}")
+    link_waybar_colors(out)
+
+
+def link_waybar_colors(target, link=HOME / ".config" / "waybar" / "colors-wal.css"):
+    """
+    Points ~/.config/waybar/colors-wal.css (imported by style.css, gitignored)
+    at the generated colors with an ABSOLUTE target. A hardcoded /home/<user>
+    import breaks on other machines, and a relative one (import or symlink
+    target) is resolved against waybar's cwd by its reload_style_on_change
+    watcher, so the bar would never recolor live.
+    """
+    target = target.resolve()
+    if link.is_symlink() and Path(link.readlink()) == target:
+        return
+    link.unlink(missing_ok=True)
+    link.symlink_to(target)
+    print(f"linked {link} -> {target}")
 
 
 def write_rofi(p, out=CACHE / "colors-rofi.rasi"):

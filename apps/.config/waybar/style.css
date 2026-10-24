@@ -6,11 +6,15 @@
 }
 
 /* @import "theme.css"; */
-/* Must be a plain absolute path, NOT url("file://...") and NOT relative:
-   waybar's reload_style_on_change watcher only registers imports written this
-   way, and that watcher is what lets pywal recolor the bar live instead of
-   forcing a full reload. */
-@import "/home/quexumo/.cache/wal/colors-waybar.css";
+/* Must be a plain path, NOT url("file://...") and NOT "~/..." (GTK doesn't
+   expand ~): waybar's reload_style_on_change watcher only registers imports
+   written this way, and that watcher is what lets pywal recolor the bar live
+   instead of forcing a full reload. colors-wal.css is an untracked symlink to
+   ~/.cache/wal/colors-waybar.css that wal-engine.py creates with an absolute
+   target, so no username is hardcoded here. Don't use "../../.cache/...":
+   GTK loads it, but the watcher resolves ".." through the stow symlink into
+   ~/.dotfiles and silently skips it. */
+@import "colors-wal.css";
 
 /* === Main Background === */
 

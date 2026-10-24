@@ -92,9 +92,9 @@ plugins=(
 	npm
 	virtualenv
 	zsh-autosuggestions
-	zsh-syntax-highlighting
 	zoxide
 	command-not-found
+	zsh-syntax-highlighting
 )
 
 source $ZSH/oh-my-zsh.sh
@@ -142,9 +142,6 @@ alias net-open="sudo firewall-cmd --panic-off"
 # blue light filter toggle aliases
 alias sunset-pause="hyprsunset --temperature 6500; (sleep 3600 && hyprsunset) & disown"
 alias sunset-resume="hyprsunset"
-
-# thefuck plugin
-eval $(thefuck --alias)
 
 typeset -A ZSH_HIGHLIGHT_STYLES
 
@@ -194,6 +191,4 @@ case ":$PATH:" in
 esac
 # pnpm end
 
-# To customize prompt, run `p10k configure` or edit ~/.dotfiles/zsh/.p10k.zsh.
-[[ ! -f ~/.dotfiles/zsh/.p10k.zsh ]] || source ~/.dotfiles/zsh/.p10k.zsh
 export PATH="$PATH:$HOME/Android/Sdk/platform-tools"
