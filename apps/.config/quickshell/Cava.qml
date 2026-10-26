@@ -11,11 +11,11 @@ import Quickshell.Services.Mpris
 Singleton {
     id: root
 
-    readonly property int bars: 12 // must match `bars` in cava.conf
+    // Taken from cava's output, so changing `bars` in cava.conf just works.
+    // The initial value only sizes things until the first frame arrives.
+    property int bars: 12
     readonly property bool active: Mpris.players.values.some(p => p.isPlaying)
     property var values: zeros()
-    // Low end of the spectrum, for things that should thump with the beat
-    readonly property real bass: (values[0] + values[1] + values[2]) / 3
 
     function zeros() {
         return Array(bars).fill(0);
@@ -29,8 +29,11 @@ Singleton {
         stdout: SplitParser {
             onRead: line => {
                 const v = line.split(";").filter(s => s.length > 0).map(s => Number(s) / 100);
-                if (v.length === root.bars)
-                    root.values = v;
+                if (v.length === 0 || v.some(isNaN))
+                    return;
+                if (v.length !== root.bars)
+                    root.bars = v.length;
+                root.values = v;
             }
         }
     }

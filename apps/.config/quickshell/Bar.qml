@@ -12,43 +12,59 @@ PanelWindow {
         left: true
         right: true
     }
-    implicitHeight: Theme.barHeight
-    color: Theme.bg
+    // The window holds room above and/or below the bar's body for the waving
+    // edges (Theme.waveEdge), and all of it is reserved (exclusive zone
+    // defaults to the window height), so the waves never leave the screen or
+    // cover windows.
+    margins {
+        top: Theme.barMargin
+        left: Theme.barMargin
+        right: Theme.barMargin
+    }
+    implicitHeight: Theme.waveRoomTop + Theme.barHeight + Theme.waveRoomBottom
+    // The window is see-through so the wave's shape (and rounded corners) show;
+    // BarWave paints the solid background
+    color: "transparent"
 
-    Row {
-        anchors {
-            left: parent.left
-            leftMargin: 6
-            verticalCenter: parent.verticalCenter
-        }
-        height: parent.height
-        spacing: 6
-
-        Workspaces {}
-        WindowTitle {}
+    BarWave {
+        anchors.fill: parent
     }
 
-    Row {
-        anchors.centerIn: parent
-        height: parent.height
-        spacing: 6
+    Item {
+        y: Theme.waveRoomTop
+        width: parent.width
+        height: Theme.barHeight
 
-        SysStats {}
-        Clock {}
-    }
+        Row {
+            anchors {
+                left: parent.left
+                leftMargin: 5
+                verticalCenter: parent.verticalCenter
+            }
+            height: parent.height
+            spacing: 6
 
-    Row {
-        anchors {
-            right: parent.right
-            rightMargin: 6
-            verticalCenter: parent.verticalCenter
+            Clock {}
+            WindowTitle {}
         }
-        height: parent.height
-        spacing: 6
 
-        Media {}
-        Tray {}
-        Controls {}
-        PowerButton {}
+        Workspaces {
+            anchors.centerIn: parent
+        }
+
+        Row {
+            anchors {
+                right: parent.right
+                rightMargin: 8
+                verticalCenter: parent.verticalCenter
+            }
+            height: parent.height
+            spacing: 6
+
+            Media {}
+            Tray {}
+            Controls {}
+            PowerButton {}
+        }
     }
 }

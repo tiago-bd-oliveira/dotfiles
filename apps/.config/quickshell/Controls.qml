@@ -12,7 +12,6 @@ Pill {
     readonly property UPowerDevice battery: UPower.displayDevice
     property int brightness: -1
 
-    color: Theme.tier2
     spacing: 12
 
     function icon(icons, fraction) {

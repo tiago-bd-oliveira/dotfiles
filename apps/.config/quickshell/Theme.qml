@@ -11,8 +11,21 @@ import Quickshell.Io
 Singleton {
     readonly property string font: "JetBrainsMono Nerd Font"
     readonly property int fontSize: 12
-    readonly property int barHeight: 32
-    readonly property int pillHeight: barHeight - 8
+    // Gap between the bar and the top/sides of the screen
+    readonly property int barMargin: 10
+    readonly property int barHeight: 36
+    readonly property int pillHeight: barHeight - 12
+    // Which of the bar's edges wave with cava: "top", "bottom" or "both"
+    readonly property string waveEdge: "top"
+    readonly property bool waveTop: waveEdge !== "bottom"
+    readonly property bool waveBottom: waveEdge !== "top"
+    // How far a waving edge can move out (BarWave.qml). The bar reserves this
+    // much room on each waving side (Bar.qml), so any depth is safe: the waves
+    // never leave the screen or cover windows
+    readonly property int waveDepth: 14
+    // Room the bar window keeps above and below its body for the waves
+    readonly property int waveRoomTop: waveTop ? waveDepth : 0
+    readonly property int waveRoomBottom: waveBottom ? waveDepth : 0
 
     readonly property color bg: colors.bg
     readonly property color fg: colors.fg

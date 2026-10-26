@@ -41,13 +41,13 @@ BarText {
     PanelWindow {
         id: popup
 
-        // Screen x of the icon's center; the bar spans the full width, so its
-        // window coordinates are screen coordinates
+        // Screen x of the icon's center; the bar spans the full width minus
+        // its side margins, so that's the only offset from screen coordinates
         property real iconX: 0
 
         function toggle() {
             if (!visible)
-                iconX = root.mapToItem(null, root.width / 2, 0).x;
+                iconX = Theme.barMargin + root.mapToItem(null, root.width / 2, 0).x;
             visible = !visible;
         }
 
@@ -57,6 +57,8 @@ BarText {
             left: true
             right: true
         }
+        // Same monitor as the bar that was clicked
+        screen: root.QsWindow.window?.screen ?? null
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.namespace: "quickshell-popup"
@@ -73,7 +75,8 @@ BarText {
 
         Rectangle {
             x: Math.max(8, Math.min(parent.width - width - 8, popup.iconX - width / 2))
-            y: Theme.barHeight + 6
+            // Below the lowest point the bottom wave can reach
+            y: Theme.barMargin + Theme.waveRoomTop + Theme.barHeight + Theme.waveRoomBottom + 4
             width: 320
             height: content.implicitHeight + 32
             radius: 16

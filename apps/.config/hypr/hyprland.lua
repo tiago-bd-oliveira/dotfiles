@@ -16,7 +16,7 @@
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
 hl.env("QT_SCALE_FACTOR", "1")
 hl.env("QT_STYLE_OVERRIDE", "kvantum")
-hl.env("XDG_CURRENT_DESKTOP", "Hyprland:GNOME")
+hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 
 ------------------
 ---- MONITORS ----
@@ -78,7 +78,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swaync")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("nm-applet")
-    hl.exec_cmd("waybar")
+    hl.exec_cmd("quickshell")
     hl.exec_cmd("hyprpaper")
 
     hl.exec_cmd("hypridle")

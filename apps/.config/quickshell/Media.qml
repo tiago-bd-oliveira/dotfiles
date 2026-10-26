@@ -1,8 +1,7 @@
 import QtQuick
 import Quickshell.Services.Mpris
 
-// Now playing, with cava bars that dance while music plays. Hidden when no
-// MPRIS player is around. Left click: play/pause, right: next, middle: previous.
+// Now playing. Hidden when no MPRIS player is around. Left click: play/pause, right: next, middle: previous.
 Pill {
     id: root
 
@@ -15,18 +14,6 @@ Pill {
     BarText {
         text: root.playing ? "󰎆" : "󰏤"
         color: root.playing ? Theme.accent : Theme.dim
-        scale: 1 + Cava.bass * 0.35
-
-        Behavior on scale {
-            NumberAnimation {
-                duration: 80
-            }
-        }
-    }
-
-    Visualizer {
-        anchors.verticalCenter: parent.verticalCenter
-        visible: root.playing
     }
 
     BarText {

@@ -9,7 +9,7 @@ Pill {
     color: mouse.containsMouse ? Theme.hover : Theme.accent
 
     BarText {
-        text: "\uf011" // nf-fa-power_off
+        text: "" // nf-fa-power_off
         color: mouse.containsMouse ? Theme.fg : Theme.fgOnAccent
     }
 
