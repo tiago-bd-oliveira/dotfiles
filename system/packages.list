@@ -224,6 +224,7 @@ xdg-utils
 xorg-server
 xorg-xhost
 xorg-xinit
+xorg-xkill
 yarn
 yazi
 zathura
