@@ -5,8 +5,8 @@ import Quickshell.Widgets
 
 // StatusNotifierItem tray (nm-applet, blueman, udiskie, ...) plus the system
 // update button, collapsed behind a chevron by default; clicking it slides the
-// icons out. On an icon, left click activates, middle click is the secondary
-// action, right click opens the menu.
+// icons out. On an icon, left click activates (Spotify: shows/minimizes to
+// tray), middle click is the secondary action, right click opens the menu.
 Pill {
     id: root
 
@@ -58,7 +58,9 @@ Pill {
                     height: 16
                     acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
                     onClicked: mouse => {
-                        if (mouse.button === Qt.LeftButton && !modelData.onlyMenu)
+                        if (mouse.button === Qt.LeftButton && spotifyOpener.menu)
+                            spotifyOpener.children.values.find(e => e.text === "Minimize to Tray" || e.text === "Show Spotify")?.triggered();
+                        else if (mouse.button === Qt.LeftButton && !modelData.onlyMenu)
                             modelData.activate();
                         else if (mouse.button === Qt.MiddleButton)
                             modelData.secondaryActivate();
@@ -70,6 +72,16 @@ Pill {
                     IconImage {
                         anchors.fill: parent
                         source: icon.modelData.icon
+                    }
+
+                    // Spotify has no Activate handler, only menu entries. Its menu
+                    // lists just one of these at a time (hidden entries are
+                    // skipped), so left click toggles the window and the music
+                    // keeps playing
+                    QsMenuOpener {
+                        id: spotifyOpener
+
+                        menu: icon.modelData.id === "spotify-client" ? icon.modelData.menu : null
                     }
 
                     QsMenuAnchor {
