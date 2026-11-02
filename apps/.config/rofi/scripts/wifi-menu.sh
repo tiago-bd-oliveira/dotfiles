@@ -5,7 +5,10 @@ config="$HOME/.config/rofi/custom-configs/wifi-bluetooth.rasi"
 # --- DATA FETCHING (The "Fast" Way) ---
 # Fields: 1:ACTIVE, 2:SIGNAL, 3:SSID, 4:RATE, 5:SECURITY
 # Sort by Rate (k4) then Signal (k2) to ensure the best AP is kept by awk
-wifi_data=$(nmcli -t -f ACTIVE,SIGNAL,SSID,RATE,SECURITY device wifi list | sort -t: -k4,4rn -k2,2rn)
+# --rescan no: use cached results instead of blocking ~5s on a fresh scan
+wifi_data=$(nmcli -t -f ACTIVE,SIGNAL,SSID,RATE,SECURITY device wifi list --rescan no | sort -t: -k4,4rn -k2,2rn)
+# Refresh the cache in the background so the next open is up to date
+nmcli device wifi rescan >/dev/null 2>&1 &
 interface=$(nmcli -t -f DEVICE,TYPE device | awk -F: '$2=="wifi"{print $1; exit}')
 
 get_signal_icon() {

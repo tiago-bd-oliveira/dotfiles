@@ -93,5 +93,13 @@
   "shellformat.path": "",
   "[shellscript]": {
     "editor.defaultFormatter": "shakram02.bash-beautify"
-  }
+  },
+  "cSpell.userWords": [
+    "enwiki",
+    "SPIMI",
+    "stopwords"
+  ],
+  "cSpell.ignoreWords": [
+    "Zipf's"
+  ]
 }

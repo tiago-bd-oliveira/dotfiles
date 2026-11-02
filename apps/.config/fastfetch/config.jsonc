@@ -29,7 +29,7 @@
   ],
   "logo": {
     "type": "kitty",
-    "source": "/home/quexumo/Pictures/pokemon_sprites/*.webp",
+    "source": "~/Pictures/pokemon_sprites/*.png",
     "width": 30, // <--- THIS IS CRITICAL. Forces the image to be 30 chars wide.
     "height": 12, // Height ensures aspect ratio
     "padding": {

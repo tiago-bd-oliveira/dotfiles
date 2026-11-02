@@ -2,6 +2,6 @@
 Type=Application
 Name=Bitwarden
 Comment=Bitwarden startup script
-Exec=/opt/Bitwarden/bitwarden-app --autostart
+Exec=/usr/bin/bitwarden --autostart
 StartupNotify=false
 Terminal=false
