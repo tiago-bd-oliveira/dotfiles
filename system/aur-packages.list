@@ -19,7 +19,6 @@ localsend-bin
 megacmd-bin
 onedrive-abraunegg
 onlyoffice-bin
-pokeshell
 python-pywal16
 simplenote-electron-bin
 snx-rs-headless
@@ -29,4 +28,5 @@ ttf-ms-fonts
 visual-studio-code-bin
 wleave
 yay-bin
+zed-bin
 zen-browser-bin
