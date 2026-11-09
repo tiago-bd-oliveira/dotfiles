@@ -17,6 +17,7 @@ application/x-extension-xht=zen.desktop
 application/pdf=zen.desktop
 application/x-pdf=zen.desktop
 image/svg+xml=zen.desktop
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=onlyoffice-desktopeditors.desktop
 
 # Other handlers
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
@@ -30,3 +31,4 @@ application/xhtml+xml=zen.desktop;
 application/pdf=zen.desktop;
 application/x-pdf=zen.desktop;
 image/svg+xml=zen.desktop;
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=onlyoffice-desktopeditors.desktop;
