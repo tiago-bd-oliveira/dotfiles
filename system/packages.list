@@ -135,6 +135,7 @@ opencode
 os-prober
 otf-commit-mono-nerd
 pamixer
+pandoc-cli
 pavucontrol
 pinta
 pipewire
@@ -152,6 +153,7 @@ pre-commit
 prismlauncher
 python-mcp
 python-pipx
+python-weasyprint
 qbittorrent
 qemu-desktop
 qemu-full
