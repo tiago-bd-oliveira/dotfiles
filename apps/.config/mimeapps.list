@@ -1,34 +1,37 @@
 [Default Applications]
-# Browser
-x-scheme-handler/http=zen.desktop
-x-scheme-handler/https=zen.desktop
-x-scheme-handler/chrome=zen.desktop
+x-scheme-handler/http=userapp-Zen-UMMDY3.desktop
+x-scheme-handler/https=userapp-Zen-UMMDY3.desktop
+x-scheme-handler/chrome=userapp-Zen-UMMDY3.desktop
 x-scheme-handler/about=zen.desktop
 x-scheme-handler/unknown=zen.desktop
-text/html=zen.desktop
-application/xhtml+xml=zen.desktop
-application/x-extension-htm=zen.desktop
-application/x-extension-html=zen.desktop
-application/x-extension-shtml=zen.desktop
-application/x-extension-xhtml=zen.desktop
-application/x-extension-xht=zen.desktop
-
-# Documents
+text/html=userapp-Zen-UMMDY3.desktop
+application/xhtml+xml=userapp-Zen-UMMDY3.desktop
+application/x-extension-htm=userapp-Zen-UMMDY3.desktop
+application/x-extension-html=userapp-Zen-UMMDY3.desktop
+application/x-extension-shtml=userapp-Zen-UMMDY3.desktop
+application/x-extension-xhtml=userapp-Zen-UMMDY3.desktop
+application/x-extension-xht=userapp-Zen-UMMDY3.desktop
 application/pdf=zen.desktop
 application/x-pdf=zen.desktop
 image/svg+xml=zen.desktop
 application/vnd.openxmlformats-officedocument.wordprocessingml.document=onlyoffice-desktopeditors.desktop
-
-# Other handlers
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
 x-scheme-handler/bitwarden=bitwarden.desktop
+x-scheme-handler/proton-inbox=proton-mail.desktop
 
 [Added Associations]
-x-scheme-handler/http=zen.desktop;
-x-scheme-handler/https=zen.desktop;
-text/html=zen.desktop;
-application/xhtml+xml=zen.desktop;
+x-scheme-handler/http=userapp-Zen-UMMDY3.desktop;zen.desktop;
+x-scheme-handler/https=userapp-Zen-UMMDY3.desktop;zen.desktop;
+text/html=zen.desktop;userapp-Zen-UMMDY3.desktop;
+application/xhtml+xml=zen.desktop;userapp-Zen-UMMDY3.desktop;
 application/pdf=zen.desktop;
 application/x-pdf=zen.desktop;
 image/svg+xml=zen.desktop;
 application/vnd.openxmlformats-officedocument.wordprocessingml.document=onlyoffice-desktopeditors.desktop;
+x-scheme-handler/proton-inbox=proton-mail.desktop;
+x-scheme-handler/chrome=userapp-Zen-UMMDY3.desktop;
+application/x-extension-htm=userapp-Zen-UMMDY3.desktop;
+application/x-extension-html=userapp-Zen-UMMDY3.desktop;
+application/x-extension-shtml=userapp-Zen-UMMDY3.desktop;
+application/x-extension-xhtml=userapp-Zen-UMMDY3.desktop;
+application/x-extension-xht=userapp-Zen-UMMDY3.desktop;

@@ -1,0 +1,6 @@
+[Unit]
+Description=Power off the PC at bedtime
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl poweroff

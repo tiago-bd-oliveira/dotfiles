@@ -1,0 +1,10 @@
+[Unit]
+Description=Bedtime reminders at 22:30, 23:00 and 23:30
+
+[Timer]
+OnCalendar=*-*-* 22:30
+OnCalendar=*-*-* 23:00,30
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target

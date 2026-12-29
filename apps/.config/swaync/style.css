@@ -319,3 +319,31 @@ trough {
   border-radius: 0.5rem;
   margin: 0.25rem;
 }
+
+/* Reminder menubar (scripts/reminder.sh) */
+.widget-menubar {
+  margin-bottom: 0.5rem;
+}
+
+.widget-menubar > .menu-button-bar button,
+.widget-menubar > revealer button {
+  border-radius: 0.5rem;
+  color: @main-fg;
+  background-color: @workspaces;
+  border: 1px solid @active-bg;
+  padding: 0.5rem 1rem;
+}
+
+.widget-menubar > revealer button {
+  margin-top: 0.5rem;
+}
+
+.widget-menubar > .menu-button-bar button:hover,
+.widget-menubar > revealer button:hover {
+  background-color: @hover-bg;
+}
+
+.widget-menubar > .menu-button-bar button:active,
+.widget-menubar > revealer button:active {
+  background-color: @active-bg;
+}

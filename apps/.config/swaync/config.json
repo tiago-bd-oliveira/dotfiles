@@ -26,5 +26,30 @@
   "transition-time": 200,
   "hide-on-clear": false,
   "hide-on-action": true,
-  "script-fail-notify": false
+  "script-fail-notify": false,
+  "widgets": ["title", "dnd", "menubar", "notifications"],
+  "widget-config": {
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear All"
+    },
+    "dnd": {
+      "text": "Do Not Disturb"
+    },
+    "menubar": {
+      "menu#reminder": {
+        "label": "󰀠  Reminder",
+        "position": "left",
+        "actions": [
+          { "label": "󰔛  In 5 minutes",           "command": "sh -c '$HOME/.config/swaync/scripts/reminder.sh 5m'" },
+          { "label": "󰔛  In 15 minutes",          "command": "sh -c '$HOME/.config/swaync/scripts/reminder.sh 15m'" },
+          { "label": "󰔛  In 30 minutes",          "command": "sh -c '$HOME/.config/swaync/scripts/reminder.sh 30m'" },
+          { "label": "󰔛  In 1 hour",              "command": "sh -c '$HOME/.config/swaync/scripts/reminder.sh 1h'" },
+          { "label": "󰃰  Custom time or delay…",  "command": "sh -c '$HOME/.config/swaync/scripts/reminder.sh'" },
+          { "label": "󰂛  Pending reminders…",     "command": "sh -c '$HOME/.config/swaync/scripts/reminder.sh list'" }
+        ]
+      }
+    }
+  }
 }

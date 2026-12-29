@@ -1,0 +1,11 @@
+[Unit]
+Description=Power off the PC at midnight
+
+[Timer]
+OnCalendar=*-*-* 00:00
+AccuracySec=10s
+# Never fire on boot for a missed midnight
+Persistent=false
+
+[Install]
+WantedBy=timers.target

@@ -8,7 +8,7 @@ DOTFILES="$HOME/.dotfiles"
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 STOW_PKGS=(x11 zsh git apps vscode)
 SERVICES=(NetworkManager bluetooth sddm docker tlp snx-rs libvirtd)
-USER_TIMERS=(rotate-wallpaper cleanup-downloads battery-notify)   # apps/.config/systemd/user
+USER_TIMERS=(rotate-wallpaper cleanup-downloads battery-notify bedtime-notify bedtime-shutdown)   # apps/.config/systemd/user
 
 DO_PACKAGES=1 DO_AUR=1 DO_VSCODE=1
 for arg in "$@"; do
@@ -130,8 +130,9 @@ log "Linking dotfiles with stow (existing files backed up to $BACKUP)"
 cd "$DOTFILES" || exit 1
 # Pre-create so stow links the files, not the whole dir (systemd enable and
 # onedrive write into these; onedrive keeps its login token there; wal-engine
-# writes btop/themes, zed writes its own state next to settings.json)
-mkdir -p "$HOME/.config/systemd/user" "$HOME/.config/onedrive" "$HOME/.config/btop" "$HOME/.config/zed" "$HOME/.config/autostart"
+# writes btop/themes, zed writes its own state next to settings.json,
+# `ya pkg install` writes yazi/plugins)
+mkdir -p "$HOME/.config/systemd/user" "$HOME/.config/onedrive" "$HOME/.config/btop" "$HOME/.config/zed" "$HOME/.config/autostart" "$HOME/.config/yazi"
 for pkg in "${STOW_PKGS[@]}"; do
   [[ -d "$pkg" ]] || continue
   while IFS= read -r -d '' f; do
@@ -146,6 +147,11 @@ for pkg in "${STOW_PKGS[@]}"; do
   done < <(find "$pkg" -type f -print0)
   stow --restow --target="$HOME" "$pkg" || FAILED+=("stow:$pkg")
 done
+
+# Yazi plugins are pinned in package.toml; fetch them rather than tracking them
+if command -v ya >/dev/null; then
+  ya pkg install || FAILED+=("yazi-plugins")
+fi
 
 # ---------------------------------------------------------------- shell & services
 if [[ "$SHELL" != *zsh ]] && command -v zsh >/dev/null; then
@@ -162,6 +168,15 @@ for s in "${SERVICES[@]}"; do
   fi
 done
 getent group docker >/dev/null && sudo usermod -aG docker "$USER"
+
+# Only with the theme present, so --no-aur doesn't point SDDM at a missing one
+if [[ -d /usr/share/sddm/themes/silent ]]; then
+  log "Configuring SDDM"
+  if [[ -f /etc/sddm.conf ]]; then
+    mkdir -p "$BACKUP" && cp /etc/sddm.conf "$BACKUP/sddm.conf"
+  fi
+  sudo install -m644 "$DOTFILES/system/sddm.conf" /etc/sddm.conf || FAILED+=("sddm-config")
+fi
 
 log "Enabling user timers"
 if systemctl --user daemon-reload 2>/dev/null; then

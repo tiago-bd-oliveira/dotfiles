@@ -1,0 +1,6 @@
+[Unit]
+Description=Remind me to turn off the PC before the midnight shutdown
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/hypr/scripts/bedtime-notify.sh
