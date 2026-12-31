@@ -110,6 +110,7 @@ lazygit
 lib32-libx11
 lib32-nss
 libpulse
+librewolf
 libva-intel-driver
 libvirt
 libwebp-utils
@@ -134,6 +135,8 @@ noto-fonts-emoji
 ntfs-3g
 nwg-look
 nyancat
+ollama
+ollama-vulkan
 opencode
 os-prober
 otf-commit-mono-nerd
@@ -154,6 +157,7 @@ power-profiles-daemon
 powertop
 pre-commit
 prismlauncher
+protonmail-bridge
 python-mcp
 python-pipx
 python-weasyprint
