@@ -18,6 +18,10 @@ application/vnd.openxmlformats-officedocument.wordprocessingml.document=onlyoffi
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
 x-scheme-handler/bitwarden=bitwarden.desktop
 x-scheme-handler/proton-inbox=proton-mail.desktop
+x-scheme-handler/mailto=userapp-Thunderbird-YHYI13.desktop
+x-scheme-handler/mid=userapp-Thunderbird-YHYI13.desktop
+message/rfc822=userapp-Thunderbird-YHYI13.desktop
+x-scheme-handler/net.thunderbird=userapp-Thunderbird-A6EB13.desktop
 
 [Added Associations]
 x-scheme-handler/http=userapp-Zen-UMMDY3.desktop;zen.desktop;
@@ -35,3 +39,7 @@ application/x-extension-html=userapp-Zen-UMMDY3.desktop;
 application/x-extension-shtml=userapp-Zen-UMMDY3.desktop;
 application/x-extension-xhtml=userapp-Zen-UMMDY3.desktop;
 application/x-extension-xht=userapp-Zen-UMMDY3.desktop;
+x-scheme-handler/mailto=userapp-Thunderbird-YHYI13.desktop;
+x-scheme-handler/mid=userapp-Thunderbird-YHYI13.desktop;
+message/rfc822=userapp-Thunderbird-YHYI13.desktop;
+x-scheme-handler/net.thunderbird=userapp-Thunderbird-A6EB13.desktop;
